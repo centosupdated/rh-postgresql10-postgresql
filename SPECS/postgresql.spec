@@ -74,7 +74,7 @@
 Summary: PostgreSQL client programs
 Name: %{?scl_prefix}postgresql
 %global majorversion 10
-Version: 10.5
+Version: 10.6
 Release: 1%{?dist}
 
 # The PostgreSQL license is very similar to other MIT licenses, but the OSI
@@ -1225,6 +1225,10 @@ make -C postgresql-setup-%{setup_version} check
 %endif
 
 %changelog
+* Thu Nov 15 2018 Pavel Raiskup <praiskup@redhat.com> - 10.6-1
+- update to 10.6 per release notes:
+  https://www.postgresql.org/docs/10/release-10-6.html
+
 * Thu Aug 09 2018 Pavel Raiskup <praiskup@redhat.com> - 10.5-1
 - update to 10.5 per release notes:
   https://www.postgresql.org/docs/10/static/release-10-4.html
