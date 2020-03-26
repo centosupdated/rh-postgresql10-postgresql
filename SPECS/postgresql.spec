@@ -74,8 +74,8 @@
 Summary: PostgreSQL client programs
 Name: %{?scl_prefix}postgresql
 %global majorversion 10
-Version: 10.6
-Release: 1%{?dist}
+Version: %{majorversion}.12
+Release: 2%{?dist}
 
 # The PostgreSQL license is very similar to other MIT licenses, but the OSI
 # recognizes it as an independent license, so we do as well.
@@ -113,6 +113,7 @@ Patch5: postgresql-var-run-socket.patch
 Patch6: postgresql-man.patch
 Patch7: postgresql-socket-dirs-pgupgrade.patch
 Patch8: postgresql-libpqwalreceiver-rpath.patch
+Patch9: postgresql-pgupgrade-socketdir-option.patch
 
 BuildRequires: perl(ExtUtils::MakeMaker) glibc-devel bison flex gawk
 BuildRequires: perl(ExtUtils::Embed), perl-devel
@@ -191,7 +192,8 @@ Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 %filter_provides_in %{_libdir}/pgsql
 %filter_setup
 %else
-%global __provides_exclude_from %{_libdir}/pgsql
+%global __provides_exclude_from ^%{_libdir}/(pgsql|pkgconfig)
+%global __requires_exclude_from ^%{_libdir}/pkgconfig
 %endif
 
 
@@ -393,6 +395,7 @@ benchmarks.
 %patch6 -p1
 %patch7 -p1
 %patch8 -p1
+%patch9 -p1
 
 # We used to run autoconf here, but there's no longer any real need to,
 # since Postgres ships with a reasonably modern configure script.
@@ -1225,6 +1228,13 @@ make -C postgresql-setup-%{setup_version} check
 %endif
 
 %changelog
+* Thu Mar 12 2020 Patrik Novotný <panovotn@redhat.com> - 10.12-2
+- Filter provides RHBZ#1719549
+
+* Tue Mar 03 2020 Patrik Novotný <panovotn@redhat.com> - 10.12-1
+- Rebase to upstream version 10.12
+- Patch: backports --socketdir option for pg_upgrade
+
 * Thu Nov 15 2018 Pavel Raiskup <praiskup@redhat.com> - 10.6-1
 - update to 10.6 per release notes:
   https://www.postgresql.org/docs/10/release-10-6.html
