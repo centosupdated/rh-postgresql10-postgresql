@@ -74,7 +74,7 @@
 Summary: PostgreSQL client programs
 Name: %{?scl_prefix}postgresql
 %global majorversion 10
-Version: %{majorversion}.14
+Version: %{majorversion}.15
 Release: 1%{?dist}
 
 # The PostgreSQL license is very similar to other MIT licenses, but the OSI
@@ -1228,6 +1228,12 @@ make -C postgresql-setup-%{setup_version} check
 %endif
 
 %changelog
+* Wed Nov 18 2020 Patrik Novotný <panovotn@redhat.com> - 10.15-1
+- Rebase to upstream release 10.15
+  Resolves: CVE-2020-25695
+  Resolves: CVE-2020-25694
+  Resolves: CVE-2020-25696
+
 * Tue Sep 08 2020 Patrik Novotný <panovotn@redhat.com> - 10.14-1
 - Rebase to upstream release 10.14
   https://www.postgresql.org/docs/10/release-10-14.html

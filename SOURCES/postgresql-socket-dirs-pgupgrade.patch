@@ -22,11 +22,11 @@ index 3d041ef..a9c56e0 100644
  	if (!exit_hook_registered)
  	{
  		atexit(stop_postmaster_atexit);
-@@ -196,7 +202,7 @@ start_postmaster(ClusterInfo *cluster, bool throw_error)
+@@ -227,7 +227,7 @@
  		snprintf(socket_string + strlen(socket_string),
  				 sizeof(socket_string) - strlen(socket_string),
  				 " -c %s='%s'",
--				 (GET_MAJOR_VERSION(cluster->major_version) < 903) ?
+-				 (GET_MAJOR_VERSION(cluster->major_version) <= 902) ?
 +				 (GET_MAJOR_VERSION(cluster->major_version) < rh_sock_dir_split) ?
  				 "unix_socket_directory" : "unix_socket_directories",
  				 cluster->sockdir);
