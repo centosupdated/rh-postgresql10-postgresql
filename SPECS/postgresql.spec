@@ -74,7 +74,7 @@
 Summary: PostgreSQL client programs
 Name: %{?scl_prefix}postgresql
 %global majorversion 10
-Version: %{majorversion}.15
+Version: %{majorversion}.17
 Release: 1%{?dist}
 
 # The PostgreSQL license is very similar to other MIT licenses, but the OSI
@@ -1228,6 +1228,11 @@ make -C postgresql-setup-%{setup_version} check
 %endif
 
 %changelog
+* Tue Jun 01 2021 Honza Horak <hhorak@redhat.com> - 10.17-1
+- Update to 10.17
+  Resolves: CVE-2021-32027
+  Also fixes: CVE-2021-32028
+
 * Wed Nov 18 2020 Patrik Novotný <panovotn@redhat.com> - 10.15-1
 - Rebase to upstream release 10.15
   Resolves: CVE-2020-25695
