@@ -74,7 +74,7 @@
 Summary: PostgreSQL client programs
 Name: %{?scl_prefix}postgresql
 %global majorversion 10
-Version: %{majorversion}.21
+Version: %{majorversion}.23
 Release: 1%{?dist}
 
 # The PostgreSQL license is very similar to other MIT licenses, but the OSI
@@ -1228,6 +1228,11 @@ make -C postgresql-setup-%{setup_version} check
 %endif
 
 %changelog
+* Wed Jan 04 2023 Filip Janus <fjanus@redhat.com> - 10.23-1
+- Update to 10.23
+- Resolves: #2157611
+- CVE-2022-2625 was fixed within v10.22
+
 * Mon May 23 2022 Filip Januš <fjanus@redhat.com> - 10.21-1
 - Update to 10.21
 - Resolves: CVE-2022-1552
