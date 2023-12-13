@@ -75,7 +75,7 @@ Summary: PostgreSQL client programs
 Name: %{?scl_prefix}postgresql
 %global majorversion 10
 Version: %{majorversion}.23
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 # The PostgreSQL license is very similar to other MIT licenses, but the OSI
 # recognizes it as an independent license, so we do as well.
@@ -114,6 +114,7 @@ Patch6: postgresql-man.patch
 Patch7: postgresql-socket-dirs-pgupgrade.patch
 Patch8: postgresql-libpqwalreceiver-rpath.patch
 Patch9: postgresql-pgupgrade-socketdir-option.patch
+Patch10: postgresql-CVE-2023-5869.patch
 
 BuildRequires: perl(ExtUtils::MakeMaker) glibc-devel bison flex gawk
 BuildRequires: perl(ExtUtils::Embed), perl-devel
@@ -396,6 +397,7 @@ benchmarks.
 %patch7 -p1
 %patch8 -p1
 %patch9 -p1
+%patch10 -p1
 
 # We used to run autoconf here, but there's no longer any real need to,
 # since Postgres ships with a reasonably modern configure script.
@@ -1228,6 +1230,9 @@ make -C postgresql-setup-%{setup_version} check
 %endif
 
 %changelog
+* Tue Nov 14 2023 Filip Janus <fjanus@redhat.com> - 10.23-2
+- Fix CVE-2023-5869
+
 * Wed Jan 04 2023 Filip Janus <fjanus@redhat.com> - 10.23-1
 - Update to 10.23
 - Resolves: #2157611
